@@ -7,7 +7,8 @@ import io.flutter.plugin.common.MethodChannel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
@@ -38,7 +39,11 @@ class BodyfitSdkPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, EventCh
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         bodyfit = Bodyfit(binding.applicationContext)
-        scope = MainScope()
+        // Main.immediate, not Main: a stream must start inside the call that asked for it. With Main, a new
+        // scan started late, after Dart had already cancelled the scan it replaced. The SDK then saw no scan
+        // for a moment, turned Bluetooth scanning off and on, and Android blocked it after five times in 30
+        // seconds, so an app that reopened its scan every second found no scales.
+        scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
         methods = MethodChannel(binding.binaryMessenger, "kr.bfit.bodyfit_sdk/methods").also {
             it.setMethodCallHandler(this)
         }
