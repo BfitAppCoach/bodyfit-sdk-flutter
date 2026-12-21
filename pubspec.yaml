@@ -1,6 +1,6 @@
 name: bodyfit_sdk
 description: Find Bodyfit scales, measure body composition over Bluetooth, and recalculate stored results.
-version: 1.4.1
+version: 1.5.0
 homepage: https://github.com/BfitAppCoach/bodyfit-sdk-flutter
 publish_to: none
 

@@ -23,7 +23,7 @@ dependencies:
   bodyfit_sdk:
     git:
       url: https://github.com/BfitAppCoach/bodyfit-sdk-flutter
-      ref: v1.4.1
+      ref: v1.5.0
 ```
 
 2. Android: 프로젝트가 저장소를 적는 곳에 바디핏 저장소를 추가합니다. `flutter create` 로 만든 프로젝트라면

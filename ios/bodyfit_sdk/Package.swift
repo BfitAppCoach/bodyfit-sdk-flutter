@@ -13,7 +13,7 @@ if let localPath = Context.environment["BODYFIT_SDK_IOS_PATH"], !localPath.isEmp
     bodyfitPackage = .package(path: localPath)
     bodyfitPackageIdentity = URL(fileURLWithPath: localPath).standardizedFileURL.lastPathComponent
 } else {
-    bodyfitPackage = .package(url: "https://github.com/BfitAppCoach/bodyfit-sdk-ios", exact: "1.4.1")
+    bodyfitPackage = .package(url: "https://github.com/BfitAppCoach/bodyfit-sdk-ios", exact: "1.5.0")
     bodyfitPackageIdentity = "bodyfit-sdk-ios"
 }
 
