@@ -62,6 +62,7 @@ Map<String, Object?> bodyResultMap() => {
     },
   },
   'bodyType': 'standardMuscular',
+  'healthAssessment': 'good',
   'targets': {
     'idealWeightKg': 65.1,
     'targetWeightKg': 66.2,

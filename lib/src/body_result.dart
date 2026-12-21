@@ -6,7 +6,7 @@ part of '../bodyfit_sdk.dart';
 /// The body composition result of one measurement.
 ///
 /// A result has every metric with its judgment, the fat and muscle of each body segment, the body type,
-/// and weight goals.
+/// the health assessment, and weight goals.
 ///
 /// ```dart
 /// final fat = result.metrics[Metric.fatPercent]!;
@@ -19,6 +19,7 @@ final class BodyResult {
     required this.metrics,
     required this.segments,
     required this.bodyType,
+    required this.healthAssessment,
     required this.targets,
     required this.dailyCalorieKcal,
   });
@@ -34,6 +35,9 @@ final class BodyResult {
   /// The body type, judged from body fat percent and muscle mass.
   final BodyType bodyType;
 
+  /// The overall health assessment, judged from the body score.
+  final HealthAssessment healthAssessment;
+
   /// Weight goals derived from height, sex, and body composition.
   final WeightTargets targets;
 
@@ -46,6 +50,7 @@ final class BodyResult {
       mapEquals(metrics, other.metrics) &&
       segments == other.segments &&
       bodyType == other.bodyType &&
+      healthAssessment == other.healthAssessment &&
       targets == other.targets &&
       dailyCalorieKcal == other.dailyCalorieKcal;
 
@@ -54,6 +59,7 @@ final class BodyResult {
     Object.hashAllUnordered(metrics.entries.map((entry) => Object.hash(entry.key, entry.value))),
     segments,
     bodyType,
+    healthAssessment,
     targets,
     dailyCalorieKcal,
   );
@@ -61,7 +67,8 @@ final class BodyResult {
   @override
   String toString() =>
       'BodyResult(metrics: {${metrics.entries.map((entry) => '${entry.key.name}: ${entry.value}').join(', ')}}, '
-      'segments: $segments, bodyType: ${bodyType.name}, targets: $targets, dailyCalorieKcal: $dailyCalorieKcal)';
+      'segments: $segments, bodyType: ${bodyType.name}, healthAssessment: ${healthAssessment.name}, '
+      'targets: $targets, dailyCalorieKcal: $dailyCalorieKcal)';
 }
 
 /// A body composition metric.
@@ -490,6 +497,24 @@ enum BodyType {
 
   /// High body fat and high muscle mass.
   muscularFat,
+}
+
+/// The overall health assessment, judged from the body score ([Metric.bodyScore]).
+enum HealthAssessment {
+  /// Body score of 60 or lower. Health is at risk.
+  atRisk,
+
+  /// Body score above 60, up to 70.
+  subhealthy,
+
+  /// Body score above 70, up to 80.
+  fair,
+
+  /// Body score above 80, up to 90.
+  good,
+
+  /// Body score above 90.
+  veryGood,
 }
 
 /// Weight goals, in kg.

@@ -23,7 +23,7 @@ dependencies:
   bodyfit_sdk:
     git:
       url: https://github.com/BfitAppCoach/bodyfit-sdk-flutter
-      ref: v1.2.0
+      ref: v1.3.0
 ```
 
 2. Android: add the Bodyfit repository where your project lists its repositories. In a project made with
@@ -223,6 +223,7 @@ for (final metric in Metric.values) {
 |---|---|---|
 | Metrics | `metrics` | All 27 metrics. Each `MetricValue` has `value`, `bounds`, `levelIndex`, `level`, and `levels`. |
 | Body type | `bodyType` | One of nine body types, judged from body fat percent and muscle mass. |
+| Health assessment | `healthAssessment` | One of five assessments, judged from the body score. |
 | Daily calories | `dailyCalorieKcal` | The recommended daily calorie intake, in kcal. |
 | Segments | `segments.leftArm`, `segments.rightArm`, `segments.trunk`, `segments.leftLeg`, `segments.rightLeg` | The `fat` and `muscle` of each body segment. Each has `kg`, `percentOfStandard`, and `level`. |
 | Balance | `segments.balance` | Six values: `muscleArms`, `muscleLegs`, `muscleUpperLower`, `fatArms`, `fatLegs`, and `fatUpperLower`. |
@@ -232,6 +233,10 @@ The SDK doesn't name metrics or levels. Name them in your app, in the languages 
 value with its metric's `decimalPlaces`. To draw a range bar, draw one range per element of `levels` at equal
 widths, and highlight the one at `levelIndex`. Read the judgment from `level` or `levelIndex`, not by comparing
 `value` with `bounds`.
+
+`healthAssessment` is judged from the value of the `bodyScore` metric, but its ranges differ from that metric's
+`levels`: a score on a boundary falls in the lower range. A score of 70 is `subhealthy`, while the metric's
+`level` is `fair`.
 
 ## Store and recalculate results
 

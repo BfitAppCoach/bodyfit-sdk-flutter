@@ -7,6 +7,7 @@ import kr.bfit.bodyfit.BodyfitError
 import kr.bfit.bodyfit.CalculationError
 import kr.bfit.bodyfit.CalculationOutcome
 import kr.bfit.bodyfit.FoundScale
+import kr.bfit.bodyfit.HealthAssessment
 import kr.bfit.bodyfit.Imbalance
 import kr.bfit.bodyfit.Level
 import kr.bfit.bodyfit.MeasureEvent
@@ -90,6 +91,7 @@ private fun encodeBodyResult(result: BodyResult): Map<String, Any?> = mapOf(
     "metrics" to result.metrics.entries.associate { (metric, value) -> encodeMetric(metric) to encodeMetricValue(value) },
     "segments" to encodeSegments(result.segments),
     "bodyType" to encodeBodyType(result.bodyType),
+    "healthAssessment" to encodeHealthAssessment(result.healthAssessment),
     "targets" to encodeWeightTargets(result.targets),
     "dailyCalorieKcal" to result.dailyCalorieKcal,
 )
@@ -242,4 +244,12 @@ private fun encodeBodyType(bodyType: BodyType): String = when (bodyType) {
     BodyType.OBESE_FAT -> "obeseFat"
     BodyType.FAT_MUSCULAR -> "fatMuscular"
     BodyType.MUSCULAR_FAT -> "muscularFat"
+}
+
+private fun encodeHealthAssessment(healthAssessment: HealthAssessment): String = when (healthAssessment) {
+    HealthAssessment.AT_RISK -> "atRisk"
+    HealthAssessment.SUBHEALTHY -> "subhealthy"
+    HealthAssessment.FAIR -> "fair"
+    HealthAssessment.GOOD -> "good"
+    HealthAssessment.VERY_GOOD -> "veryGood"
 }

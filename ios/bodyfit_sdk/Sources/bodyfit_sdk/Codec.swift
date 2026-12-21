@@ -92,6 +92,7 @@ private func encodeBodyResult(_ result: BodyResult) -> Any {
         "metrics": metrics,
         "segments": encodeSegments(result.segments),
         "bodyType": encodeBodyType(result.bodyType),
+        "healthAssessment": encodeHealthAssessment(result.healthAssessment),
         "targets": encodeWeightTargets(result.targets),
         "dailyCalorieKcal": result.dailyCalorieKcal,
     ] as [String: Any]
@@ -267,5 +268,15 @@ private func encodeBodyType(_ bodyType: BodyType) -> String {
     case .obeseFat: return "obeseFat"
     case .fatMuscular: return "fatMuscular"
     case .muscularFat: return "muscularFat"
+    }
+}
+
+private func encodeHealthAssessment(_ healthAssessment: HealthAssessment) -> String {
+    switch healthAssessment {
+    case .atRisk: return "atRisk"
+    case .subhealthy: return "subhealthy"
+    case .fair: return "fair"
+    case .good: return "good"
+    case .veryGood: return "veryGood"
     }
 }

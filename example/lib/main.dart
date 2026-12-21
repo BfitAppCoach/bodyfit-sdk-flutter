@@ -154,6 +154,7 @@ class _MeasurePageState extends State<MeasurePage> {
       for (final MapEntry(key: metric, value: value) in result.metrics.entries)
         '${metric.name}: ${value.value.toStringAsFixed(metric.decimalPlaces)} ${metric.unit} ${value.level?.name ?? ''}',
       'bodyType: ${result.bodyType.name}',
+      'healthAssessment: ${result.healthAssessment.name}',
       'dailyCalorieKcal: ${result.dailyCalorieKcal}',
       'segments: ${result.segments}',
       'targets: ${result.targets}',

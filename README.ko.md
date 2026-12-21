@@ -23,7 +23,7 @@ dependencies:
   bodyfit_sdk:
     git:
       url: https://github.com/BfitAppCoach/bodyfit-sdk-flutter
-      ref: v1.2.0
+      ref: v1.3.0
 ```
 
 2. Android: 프로젝트가 저장소를 적는 곳에 바디핏 저장소를 추가합니다. `flutter create` 로 만든 프로젝트라면
@@ -219,6 +219,7 @@ for (final metric in Metric.values) {
 |---|---|---|
 | 지표 | `metrics` | 27개 지표 전부. 각 `MetricValue` 에 `value`, `bounds`, `levelIndex`, `level`, `levels` 가 있습니다. |
 | 체형 | `bodyType` | 체지방률과 근육량으로 판정한 아홉 체형 중 하나. |
+| 건강 평가 | `healthAssessment` | 체성분 점수로 판정한 다섯 평가 중 하나. |
 | 하루 열량 | `dailyCalorieKcal` | 하루 권장 섭취 열량(kcal). |
 | 부위 | `segments.leftArm`, `segments.rightArm`, `segments.trunk`, `segments.leftLeg`, `segments.rightLeg` | 부위마다 `fat` 과 `muscle`. 각각 `kg`, `percentOfStandard`, `level` 이 있습니다. |
 | 균형 | `segments.balance` | `muscleArms`, `muscleLegs`, `muscleUpperLower`, `fatArms`, `fatLegs`, `fatUpperLower` 여섯 값. |
@@ -227,6 +228,9 @@ for (final metric in Metric.values) {
 SDK 는 지표나 판정의 이름을 주지 않습니다. 앱이 지원하는 언어로 앱에서 이름을 붙이세요. 값은 지표의
 `decimalPlaces` 자리로 보여 줍니다. 구간 막대는 `levels` 의 칸마다 같은 폭으로 그리고, `levelIndex` 칸을
 강조하세요. 판정은 `value` 를 `bounds` 와 비교하지 말고 `level` 이나 `levelIndex` 로 읽습니다.
+
+`healthAssessment` 는 `bodyScore` 지표의 값으로 판정하지만, 칸은 그 지표의 `levels` 와 다릅니다. 경계에 걸친
+점수는 아래 칸에 듭니다. 점수 70 은 `subhealthy` 이고, 지표의 `level` 은 `fair` 입니다.
 
 ## 결과 저장하고 다시 계산하기
 

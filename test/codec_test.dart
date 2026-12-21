@@ -144,6 +144,7 @@ void main() {
         ],
       );
       expect(result.bodyType, BodyType.standardMuscular);
+      expect(result.healthAssessment, HealthAssessment.good);
       expect(result.targets.idealWeightKg, 65.1);
       expect(result.targets.targetWeightKg, 66.2);
       expect(result.targets.weightChangeKg, -4.0);
@@ -162,6 +163,17 @@ void main() {
       final result = (first as CalculationSuccess).result;
       expect(() => result.metrics.remove(Metric.weight), throwsUnsupportedError);
       expect(() => result.metrics[Metric.weight]!.bounds.add(1), throwsUnsupportedError);
+    });
+
+    test('results that differ only in the health assessment aren\'t equal', () async {
+      final record = await sampleRecord();
+      platform.answer = (_) => {'type': 'success', 'result': bodyResultMap()};
+      final good = ((await bodyfit.calculate(record, profile)) as CalculationSuccess).result;
+      platform.answer = (_) => {'type': 'success', 'result': bodyResultMap()..['healthAssessment'] = 'fair'};
+      final fair = ((await bodyfit.calculate(record, profile)) as CalculationSuccess).result;
+      expect(good, isNot(fair));
+      expect(good.toString(), contains('healthAssessment: good'));
+      expect(fair.toString(), contains('healthAssessment: fair'));
     });
 
     test('reads a rejection', () async {
@@ -206,7 +218,7 @@ void main() {
       }
     });
 
-    test('Metric, Level, Imbalance, and BodyType', () async {
+    test('Metric, Level, Imbalance, BodyType, and HealthAssessment', () async {
       final record = await sampleRecord();
       for (final level in Level.values) {
         final map = bodyResultMap();
@@ -231,6 +243,12 @@ void main() {
         platform.answer = (_) => {'type': 'success', 'result': map};
         final result = ((await bodyfit.calculate(record, profile)) as CalculationSuccess).result;
         expect(result.bodyType, bodyType);
+      }
+      for (final healthAssessment in HealthAssessment.values) {
+        final map = bodyResultMap()..['healthAssessment'] = healthAssessment.name;
+        platform.answer = (_) => {'type': 'success', 'result': map};
+        final result = ((await bodyfit.calculate(record, profile)) as CalculationSuccess).result;
+        expect(result.healthAssessment, healthAssessment);
       }
       // Every Metric is read from its own name: the values differ by metric, as checked in calculate.
       expect(Metric.values.map((metric) => metric.name).toSet(), hasLength(27));
