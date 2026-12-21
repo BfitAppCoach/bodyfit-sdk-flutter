@@ -1,6 +1,6 @@
 // The Android side of the bodyfit_sdk plugin. It calls the Bodyfit SDK for Android.
 group = "kr.bfit.bodyfit_sdk"
-version = "1.3.0"
+version = "1.4.0"
 
 buildscript {
     val kotlinVersion = "2.4.0"
@@ -59,7 +59,7 @@ kotlin {
 dependencies {
     // The version this plugin was built and tested with. While developing the SDK, the example app
     // replaces it with the SDK in the same repository; see example/android/settings.gradle.kts.
-    implementation("kr.bfit:bodyfit-sdk:1.3.0")
+    implementation("kr.bfit:bodyfit-sdk:1.4.0")
     // Collects the SDK's flows on the main thread.
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
 }

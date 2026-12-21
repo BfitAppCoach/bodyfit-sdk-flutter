@@ -23,7 +23,7 @@ dependencies:
   bodyfit_sdk:
     git:
       url: https://github.com/BfitAppCoach/bodyfit-sdk-flutter
-      ref: v1.3.0
+      ref: v1.4.0
 ```
 
 2. Android: add the Bodyfit repository where your project lists its repositories. In a project made with
@@ -208,7 +208,8 @@ Keep the screen on while a measurement runs.
 ## Read the result
 
 A `BodyResult` has all 27 metrics in `metrics`, including the weight, so `result.metrics[metric]!` is always
-safe. Heart rate isn't a body composition metric, so it's in the record: `SealedRecord.heartRateBeatsPerMinute`.
+safe. Heart rate isn't a body composition metric. `heartRate` has it with its judgment, and the record has the
+number alone: `SealedRecord.heartRateBeatsPerMinute`. Both are `null` when heart rate wasn't measured.
 
 ```dart
 for (final metric in Metric.values) {
@@ -222,6 +223,7 @@ for (final metric in Metric.values) {
 | Part | Property | What it has |
 |---|---|---|
 | Metrics | `metrics` | All 27 metrics. Each `MetricValue` has `value`, `bounds`, `levelIndex`, `level`, and `levels`. |
+| Heart rate | `heartRate` | A `MetricValue` with the heart rate in beats per minute and its judgment. `null` when it wasn't measured. |
 | Body type | `bodyType` | One of nine body types, judged from body fat percent and muscle mass. |
 | Health assessment | `healthAssessment` | One of five assessments, judged from the body score. |
 | Daily calories | `dailyCalorieKcal` | The recommended daily calorie intake, in kcal. |

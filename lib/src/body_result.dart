@@ -17,6 +17,7 @@ part of '../bodyfit_sdk.dart';
 final class BodyResult {
   const BodyResult._({
     required this.metrics,
+    required this.heartRate,
     required this.segments,
     required this.bodyType,
     required this.healthAssessment,
@@ -28,6 +29,13 @@ final class BodyResult {
   ///
   /// All 27 metrics in [Metric] are always present. The map can't be changed.
   final Map<Metric, MetricValue> metrics;
+
+  /// The heart rate and its judgment, in beats per minute.
+  ///
+  /// `null` when the scale didn't measure heart rate, such as when the person let go of the handle
+  /// early. The value is a whole number. The ranges are under 55, 55 to under 80, 80 to under 100,
+  /// and 100 and above.
+  final MetricValue? heartRate;
 
   /// The fat and muscle of the five body segments, and how balanced they are.
   final Segments segments;
@@ -48,6 +56,7 @@ final class BodyResult {
   bool operator ==(Object other) =>
       other is BodyResult &&
       mapEquals(metrics, other.metrics) &&
+      heartRate == other.heartRate &&
       segments == other.segments &&
       bodyType == other.bodyType &&
       healthAssessment == other.healthAssessment &&
@@ -57,6 +66,7 @@ final class BodyResult {
   @override
   int get hashCode => Object.hash(
     Object.hashAllUnordered(metrics.entries.map((entry) => Object.hash(entry.key, entry.value))),
+    heartRate,
     segments,
     bodyType,
     healthAssessment,
@@ -67,7 +77,8 @@ final class BodyResult {
   @override
   String toString() =>
       'BodyResult(metrics: {${metrics.entries.map((entry) => '${entry.key.name}: ${entry.value}').join(', ')}}, '
-      'segments: $segments, bodyType: ${bodyType.name}, healthAssessment: ${healthAssessment.name}, '
+      'heartRate: $heartRate, segments: $segments, bodyType: ${bodyType.name}, '
+      'healthAssessment: ${healthAssessment.name}, '
       'targets: $targets, dailyCalorieKcal: $dailyCalorieKcal)';
 }
 
@@ -265,15 +276,18 @@ final class MetricValue {
 /// Which names a metric uses depends on the metric:
 /// - [Metric.bmi] uses [low], [normal], [preObese], [obese1], [obese2], and [obese3].
 /// - [Metric.bodyScore] uses [poor], [fair], [good], and [excellent].
+/// - [BodyResult.heartRate] uses [low], [normal], [high], and [veryHigh].
 /// - Other metrics, and body segments, use [low], [normal], and [high], or two of them.
+///
+/// Values may be added in future versions, so a `switch` needs a `default` or `_` case.
 enum Level {
-  /// Below the standard range. For BMI, under 18.5.
+  /// Below the standard range. For BMI, under 18.5. For heart rate, under 55.
   low,
 
-  /// Within the standard range. For BMI, from 18.5 to under 23.
+  /// Within the standard range. For BMI, from 18.5 to under 23. For heart rate, from 55 to under 80.
   normal,
 
-  /// Above the standard range.
+  /// Above the standard range. For heart rate, from 80 to under 100.
   high,
 
   /// Body score under 70.
@@ -299,6 +313,9 @@ enum Level {
 
   /// BMI of 35 and above.
   obese3,
+
+  /// Far above the standard range. For heart rate, 100 and above.
+  veryHigh,
 }
 
 /// The fat and muscle of the five body segments.

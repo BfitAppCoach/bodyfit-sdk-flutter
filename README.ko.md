@@ -23,7 +23,7 @@ dependencies:
   bodyfit_sdk:
     git:
       url: https://github.com/BfitAppCoach/bodyfit-sdk-flutter
-      ref: v1.3.0
+      ref: v1.4.0
 ```
 
 2. Android: 프로젝트가 저장소를 적는 곳에 바디핏 저장소를 추가합니다. `flutter create` 로 만든 프로젝트라면
@@ -204,7 +204,8 @@ try {
 ## 결과 읽기
 
 `BodyResult` 의 `metrics` 에는 체중을 포함한 27개 지표가 모두 들어 있으므로 `result.metrics[metric]!` 은 늘
-안전합니다. 심박수는 체성분 지표가 아니라서 기록에 있습니다(`SealedRecord.heartRateBeatsPerMinute`).
+안전합니다. 심박수는 체성분 지표가 아닙니다. `heartRate` 에 판정과 함께 있고, 기록에는 숫자만 있습니다
+(`SealedRecord.heartRateBeatsPerMinute`). 심박수를 측정하지 못했으면 둘 다 `null` 입니다.
 
 ```dart
 for (final metric in Metric.values) {
@@ -218,6 +219,7 @@ for (final metric in Metric.values) {
 | 부분 | 속성 | 담긴 것 |
 |---|---|---|
 | 지표 | `metrics` | 27개 지표 전부. 각 `MetricValue` 에 `value`, `bounds`, `levelIndex`, `level`, `levels` 가 있습니다. |
+| 심박수 | `heartRate` | 분당 심박수와 그 판정을 담은 `MetricValue`. 측정하지 못했으면 `null`. |
 | 체형 | `bodyType` | 체지방률과 근육량으로 판정한 아홉 체형 중 하나. |
 | 건강 평가 | `healthAssessment` | 체성분 점수로 판정한 다섯 평가 중 하나. |
 | 하루 열량 | `dailyCalorieKcal` | 하루 권장 섭취 열량(kcal). |

@@ -76,6 +76,7 @@ BodyResult _decodeBodyResult(Map<Object?, Object?> map) {
     metrics: Map.unmodifiable({
       for (final metric in Metric.values) metric: _decodeMetricValue(_map(metrics[metric.name])),
     }),
+    heartRate: map['heartRate'] == null ? null : _decodeMetricValue(_map(map['heartRate'])),
     segments: _decodeSegments(_map(map['segments'])),
     bodyType: _enum(BodyType.values, map['bodyType']),
     healthAssessment: _enum(HealthAssessment.values, map['healthAssessment']),

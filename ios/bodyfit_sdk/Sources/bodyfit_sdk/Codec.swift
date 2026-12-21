@@ -90,6 +90,7 @@ private func encodeBodyResult(_ result: BodyResult) -> Any {
     }
     return [
         "metrics": metrics,
+        "heartRate": nullable(result.heartRate.map(encodeMetricValue)),
         "segments": encodeSegments(result.segments),
         "bodyType": encodeBodyType(result.bodyType),
         "healthAssessment": encodeHealthAssessment(result.healthAssessment),
@@ -245,6 +246,7 @@ private func encodeLevel(_ level: Level) -> String {
     case .obese1: return "obese1"
     case .obese2: return "obese2"
     case .obese3: return "obese3"
+    case .veryHigh: return "veryHigh"
     @unknown default: return "unknown"
     }
 }

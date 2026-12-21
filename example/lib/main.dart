@@ -155,6 +155,7 @@ class _MeasurePageState extends State<MeasurePage> {
         '${metric.name}: ${value.value.toStringAsFixed(metric.decimalPlaces)} ${metric.unit} ${value.level?.name ?? ''}',
       'bodyType: ${result.bodyType.name}',
       'healthAssessment: ${result.healthAssessment.name}',
+      'heartRate: ${result.heartRate?.value.toStringAsFixed(0) ?? '-'} bpm ${result.heartRate?.level?.name ?? ''}',
       'dailyCalorieKcal: ${result.dailyCalorieKcal}',
       'segments: ${result.segments}',
       'targets: ${result.targets}',

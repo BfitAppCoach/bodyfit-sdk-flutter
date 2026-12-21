@@ -32,6 +32,15 @@ Map<String, Object?> metricValueMap(Metric metric) {
   };
 }
 
+/// A heart rate of 72, judged normal.
+Map<String, Object?> heartRateMap() => {
+  'value': 72.0,
+  'bounds': [0.0, 55.0, 80.0, 100.0, 200.0],
+  'levelIndex': 1,
+  'level': 'normal',
+  'levels': ['low', 'normal', 'high', 'veryHigh'],
+};
+
 Map<String, Object?> segmentValueMap(double kg, String level) => {
   'kg': kg,
   'percentOfStandard': kg * 10,
@@ -46,6 +55,7 @@ Map<String, Object?> segmentMap(double kg) => {
 Map<String, Object?> bodyResultMap() => {
   // Reversed, to check that the result keeps the order of Metric.
   'metrics': {for (final metric in Metric.values.reversed) metric.name: metricValueMap(metric)},
+  'heartRate': heartRateMap(),
   'segments': {
     'leftArm': segmentMap(1),
     'rightArm': segmentMap(2),

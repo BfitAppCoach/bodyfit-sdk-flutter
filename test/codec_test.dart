@@ -110,6 +110,12 @@ void main() {
           expect(value.levels, [Level.low, Level.normal, Level.high]);
         }
       }
+      final heartRate = result.heartRate!;
+      expect(heartRate.value, 72.0);
+      expect(heartRate.bounds, [0.0, 55.0, 80.0, 100.0, 200.0]);
+      expect(heartRate.levelIndex, 1);
+      expect(heartRate.level, Level.normal);
+      expect(heartRate.levels, [Level.low, Level.normal, Level.high, Level.veryHigh]);
       final segments = result.segments;
       for (final (segment, kg) in [
         (segments.leftArm, 1.0),
@@ -176,6 +182,25 @@ void main() {
       expect(fair.toString(), contains('healthAssessment: fair'));
     });
 
+    test('reads a result without heart rate', () async {
+      final record = await sampleRecord();
+      platform.answer = (_) => {'type': 'success', 'result': bodyResultMap()..['heartRate'] = null};
+      final result = ((await bodyfit.calculate(record, profile)) as CalculationSuccess).result;
+      expect(result.heartRate, isNull);
+      expect(result.toString(), contains('heartRate: null'));
+    });
+
+    test('results that differ only in the heart rate aren\'t equal', () async {
+      final record = await sampleRecord();
+      platform.answer = (_) => {'type': 'success', 'result': bodyResultMap()};
+      final measured = ((await bodyfit.calculate(record, profile)) as CalculationSuccess).result;
+      platform.answer = (_) => {'type': 'success', 'result': bodyResultMap()..['heartRate'] = null};
+      final notMeasured = ((await bodyfit.calculate(record, profile)) as CalculationSuccess).result;
+      expect(measured, isNot(notMeasured));
+      expect(measured.hashCode, isNot(notMeasured.hashCode));
+      expect(measured.toString(), contains('heartRate: MetricValue(value: 72.0'));
+    });
+
     test('reads a rejection', () async {
       final record = await sampleRecord();
       platform.answer = (_) => {'type': 'rejected', 'error': 'ageOutOfRange'};
@@ -225,11 +250,13 @@ void main() {
         ((map['metrics'] as Map)['bmi'] as Map)['level'] = level.name;
         ((map['metrics'] as Map)['bmi'] as Map)['levels'] = [level.name];
         ((map['segments'] as Map)['trunk'] as Map)['fat'] = segmentValueMap(3, level.name);
+        map['heartRate'] = heartRateMap()..['level'] = level.name;
         platform.answer = (_) => {'type': 'success', 'result': map};
         final result = ((await bodyfit.calculate(record, profile)) as CalculationSuccess).result;
         expect(result.metrics[Metric.bmi]!.level, level);
         expect(result.metrics[Metric.bmi]!.levels, [level]);
         expect(result.segments.trunk.fat.level, level);
+        expect(result.heartRate!.level, level);
       }
       for (final imbalance in Imbalance.values) {
         final map = bodyResultMap();

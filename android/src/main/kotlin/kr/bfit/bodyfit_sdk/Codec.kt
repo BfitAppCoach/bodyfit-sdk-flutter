@@ -89,6 +89,7 @@ internal fun encodeCalculationOutcome(outcome: CalculationOutcome): Map<String, 
 
 private fun encodeBodyResult(result: BodyResult): Map<String, Any?> = mapOf(
     "metrics" to result.metrics.entries.associate { (metric, value) -> encodeMetric(metric) to encodeMetricValue(value) },
+    "heartRate" to result.heartRate?.let(::encodeMetricValue),
     "segments" to encodeSegments(result.segments),
     "bodyType" to encodeBodyType(result.bodyType),
     "healthAssessment" to encodeHealthAssessment(result.healthAssessment),
@@ -226,6 +227,7 @@ private fun encodeLevel(level: Level): String = when (level) {
     Level.OBESE_1 -> "obese1"
     Level.OBESE_2 -> "obese2"
     Level.OBESE_3 -> "obese3"
+    Level.VERY_HIGH -> "veryHigh"
 }
 
 private fun encodeImbalance(imbalance: Imbalance): String = when (imbalance) {
