@@ -1,0 +1,19 @@
+name: bodyfit_sdk_example
+description: A minimal app that finds Bodyfit scales and measures with the bodyfit_sdk plugin.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  bodyfit_sdk:
+    path: ../
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
